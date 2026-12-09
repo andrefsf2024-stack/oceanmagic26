@@ -1,0 +1,27 @@
+{
+  "name": "oceanmagic",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "admin:create": "node --env-file-if-exists=.env.local scripts/create-admin.js",
+    "vercel:migrate": "node --env-file=.env.local scripts/migrate-to-vercel.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0",
+    "bcrypt": "^6.0.0",
+    "cookie-session": "^2.1.1",
+    "express": "^5.2.1",
+    "multer": "^2.4.0",
+    "sqlite3": "^6.0.1"
+  }
+}

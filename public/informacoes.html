@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d38">
+    <title>Sobre e ajuda | Ocean Magic</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #17343c; background: #f5fafb; line-height: 1.65; }
+        header { background: #fff; border-bottom: 1px solid #e4eef0; }
+        .topo { width: min(100% - 40px, 1250px); min-height: 76px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+        .logo { display: flex; flex: 0 0 auto; align-items: center; text-decoration: none; white-space: nowrap; }
+        .logo-mark { position: relative; width: 48px; height: 48px; flex: 0 0 48px; overflow: hidden; border-radius: 50%; background: #e9f8fb; box-shadow: 0 2px 8px rgba(8,126,164,.12); }
+        .logo-mark img { position: absolute; top: 50%; left: 50%; width: 167%; max-width: none; height: auto; transform: translate(-50%,-50%); }
+        .logo-text { margin-left: 10px; color: #17313d; font-size: 19px; font-weight: 900; letter-spacing: .7px; }
+        .topo-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+        a { color: #087ea4; }
+        .topo-links a { font-weight: 700; text-decoration: none; }
+        .topo-links a:hover { background: #eef8fb; color: #066783; }
+        .topo-links a:not(.carrinho-link) { padding: 9px 10px; border-radius: 9px; color: #43525a; }
+        #adminLink { display: none; border: 1px solid #78bbcc; color: #066783 !important; background: #fff; }
+        #contaLink { color: #43525a; }
+        .carrinho-link { display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border-radius: 10px; color: #fff; background: #087ea4; box-shadow: 0 6px 15px rgba(8,126,164,.18); }
+        .carrinho-link:hover { color: #fff !important; background: #066b8b; }
+        #contadorCarrinho { min-width: 21px; height: 21px; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; border-radius: 50%; color: #087ea4; background: #fff; font-size: 12px; }
+        main { width: min(100% - 32px, 850px); margin: 36px auto 60px; }
+        .intro { padding: clamp(24px, 6vw, 48px); border-radius: 22px; color: #fff; background: linear-gradient(135deg, #102d38, #087ea4); }
+        .intro p { max-width: 620px; margin-bottom: 0; color: #e0f2f6; }
+        h1 { margin: 0; font-size: clamp(32px, 7vw, 48px); line-height: 1.1; }
+        .secao { margin-top: 20px; padding: clamp(20px, 5vw, 32px); border: 1px solid #e6eff1; border-radius: 16px; background: #fff; scroll-margin-top: 18px; }
+        .secao h2 { margin: 0 0 12px; color: #075d76; font-size: 24px; }
+        .secao p:last-child { margin-bottom: 0; }
+        .contacto { display: inline-flex; min-height: 46px; align-items: center; margin-top: 8px; padding: 10px 18px; border-radius: 10px; color: #fff; background: #087ea4; font-weight: 700; text-decoration: none; }
+        details { padding: 14px 0; border-top: 1px solid #e6eff1; }
+        details:first-of-type { border-top: 0; }
+        summary { cursor: pointer; font-weight: 700; }
+        footer { padding: 20px 16px; text-align: center; color: #61777d; }
+        @media (max-width: 1000px) {
+            .topo { padding: 10px 0; flex-direction: column; justify-content: center; gap: 4px; }
+            .topo-links { justify-content: center; }
+        }
+        @media (max-width: 540px) {
+            .topo { width: calc(100% - 24px); }
+            .topo-links { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding-bottom: 8px; }
+            .topo-links a { justify-content: center; text-align: center; }
+            .topo-links a:not(.carrinho-link) { padding: 8px 5px; font-size: 13px; }
+            .topo-links .carrinho-link { grid-column: 1 / -1; }
+            .logo-mark { width: 42px; height: 42px; flex-basis: 42px; }
+            .logo-text { font-size: 18px; }
+            main { margin-top: 20px; }
+            .intro { border-radius: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="topo">
+            <a class="logo" href="/#inicio" aria-label="Ocean Magic, início">
+                <span class="logo-mark"><img src="/imagens/logo.png" alt=""></span>
+                <span class="logo-text">OCEAN MAGIC</span>
+            </a>
+            <nav class="topo-links" aria-label="Navegação">
+                <a href="/#inicio">Início</a>
+                <a href="/#produtos-section">Explora</a>
+                <a href="/#categorias">Categorias</a>
+                <a href="#quem-somos">Sobre nós</a>
+                <a href="#contactos">Contactos</a>
+                <a id="contaLink" href="/login.html">👤 Entrar</a>
+                <a id="adminLink" href="/admin/">⚙️ Administração</a>
+                <a class="carrinho-link" href="/carrinho.html">🛒 Carrinho <span id="contadorCarrinho">0</span></a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="intro">
+            <h1>Sobre a Ocean Magic</h1>
+            <p>Acessórios feitos à mão para oferecer, usar e tornar especiais os teus momentos.</p>
+        </section>
+
+        <section class="secao" id="quem-somos">
+            <h2>Quem somos</h2>
+            <p>A Ocean Magic, anteriormente conhecida como Sea_Shine_M, nasceu para partilhar o trabalho feito à mão. Muitos dos acessórios são criados com pendentes e missangas. A página surgiu de um hobby que adoro e da vontade de, quem sabe, ganhar um extra com aquilo que faço.</p>
+            <p>Com a tua ajuda, queremos continuar a mostrar estas peças e talvez explorar outros artigos.</p>
+        </section>
+
+        <section class="secao" id="pecas">
+            <h2>O que fazemos</h2>
+            <p>Pulseiras, phone straps, colares, porta-chaves e outros artigos feitos à mão.</p>
+            <p>Também podes pedir uma peça personalizada: escolhe os materiais e as cores de que gostas, ou envia-nos a tua ideia pelo WhatsApp.</p>
+            <a class="contacto" href="https://wa.me/351968912026?text=Ol%C3%A1!%20Gostava%20de%20pedir%20uma%20pe%C3%A7a%20personalizada." target="_blank" rel="noopener noreferrer">Pedir uma peça personalizada</a>
+        </section>
+
+        <section class="secao" id="contactos">
+            <h2>Contactos</h2>
+            <p>Para dúvidas sobre produtos ou encomendas, envia-nos uma mensagem pelo WhatsApp.</p>
+            <a class="contacto" href="https://wa.me/351968912026" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp · +351 968 912 026</a>
+        </section>
+
+        <section class="secao" id="encomendas">
+            <h2>Como encomendar</h2>
+            <p>Adiciona os produtos ao carrinho, seleciona os que queres encomendar e toca em <strong>Encomendar produtos selecionados</strong>. O WhatsApp abre com a mensagem preparada; confirma os artigos e envia-a para o pedido chegar até nós.</p>
+        </section>
+
+        <section class="secao" id="entrega-pagamento">
+            <h2>Entrega e pagamento</h2>
+            <p>Os portes, o prazo de entrega e as opções de pagamento são combinados pelo WhatsApp. Envia a mensagem da encomenda e confirma estes detalhes connosco antes de concluir o pedido.</p>
+        </section>
+
+        <section class="secao" id="perguntas">
+            <h2>Perguntas frequentes</h2>
+            <details>
+                <summary>Posso escolher apenas alguns produtos do carrinho?</summary>
+                <p>Sim. Marca apenas os produtos que queres incluir; os restantes ficam no carrinho para outra encomenda.</p>
+            </details>
+            <details>
+                <summary>A encomenda é enviada automaticamente quando abro o WhatsApp?</summary>
+                <p>Não. A mensagem fica preparada. Tens de a rever e carregar em enviar no WhatsApp para nos fazer chegar o pedido.</p>
+            </details>
+            <details>
+                <summary>Como confirmo portes, prazo e pagamento?</summary>
+                <p>Depois de enviares a mensagem, combinamos contigo estes detalhes e confirmamos a disponibilidade dos produtos.</p>
+            </details>
+        </section>
+    </main>
+    <footer><a href="/#inicio">Voltar à loja</a></footer>
+    <script>
+        async function prepararCabecalho() {
+            try {
+                const resposta = await fetch("/utilizador-atual");
+                const estado = await resposta.json();
+                if (estado.autenticado) {
+                    document.getElementById("contaLink").textContent = "👤 " + estado.utilizador.nome;
+                    if (estado.utilizador.tipo === "admin") document.getElementById("adminLink").style.display = "inline-flex";
+                }
+            } catch (erro) {
+                console.error("Não foi possível carregar o estado da conta.", erro);
+            }
+            try {
+                const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+                const quantidade = Array.isArray(carrinho) ? carrinho.reduce((total, produto) => total + (Number(produto.quantidade) || 0), 0) : 0;
+                document.getElementById("contadorCarrinho").textContent = quantidade;
+            } catch (erro) {
+                document.getElementById("contadorCarrinho").textContent = "0";
+            }
+        }
+        prepararCabecalho();
+    </script>
+</body>
+</html>

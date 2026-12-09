@@ -1,0 +1,6 @@
+node_modules/
+.env*
+!.env.example
+oceanmagic.db
+oceanmagic.db-shm
+oceanmagic.db-wal

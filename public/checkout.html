@@ -1,0 +1,810 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Ocean Magic</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4fbfd;
+            color: #12343b;
+        }
+
+        header {
+            background: linear-gradient(135deg, #007c91, #00a8c6);
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .logo img {
+            width: 170px;
+            height: 58px;
+            object-fit: contain;
+            display: block;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            width: 92%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #006d80;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0, 100, 120, 0.10);
+        }
+
+        .card h3 {
+            margin-bottom: 20px;
+            color: #006d80;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbdfe4;
+            border-radius: 10px;
+            margin-bottom: 17px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #00a8c6;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .produto {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5eef0;
+        }
+
+        .produto:last-child {
+            border-bottom: none;
+        }
+
+        .produto img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #eaf7f9;
+        }
+
+        .produto-info {
+            flex: 1;
+        }
+
+        .produto-info strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .produto-info small {
+            color: #6b858b;
+        }
+
+        .produto-preco {
+            font-weight: bold;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 21px;
+            font-weight: bold;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #d9eef2;
+        }
+
+        .botao {
+            width: 100%;
+            border: none;
+            background: linear-gradient(135deg, #008da5, #00b7d4);
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .botao:hover {
+            opacity: 0.92;
+        }
+
+        .botao:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .mensagem {
+            margin-top: 15px;
+            padding: 13px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .erro {
+            background: #ffe8e8;
+            color: #a40000;
+        }
+
+        .sucesso {
+            background: #e3f8ed;
+            color: #08733d;
+        }
+
+        .vazio {
+            text-align: center;
+            padding: 30px;
+            color: #678187;
+        }
+
+        @media (max-width: 800px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .logo img {
+                width: 150px;
+                height: 52px;
+            }
+
+            .produto img {
+                width: 55px;
+                height: 55px;
+            }
+
+            .produto-preco {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="logo">
+        <img
+            src="/imagens/logo.png"
+            alt="Ocean Magic"
+        >
+    </a>
+
+    <a href="/carrinho.html">← Voltar ao carrinho</a>
+</header>
+
+<main>
+
+    <h2>Finalizar encomenda</h2>
+
+    <div class="checkout-grid">
+
+        <div class="card">
+
+            <h3>📦 Dados da entrega</h3>
+
+            <form id="checkoutForm">
+
+                <label for="nome">Nome</label>
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="O teu nome"
+                    required
+                >
+
+                <label for="telefone">Telefone</label>
+                <input
+                    type="tel"
+                    id="telefone"
+                    placeholder="Ex.: 914988827"
+                    required
+                >
+
+                <label for="morada">Morada</label>
+                <textarea
+                    id="morada"
+                    placeholder="Rua, número, código postal, localidade..."
+                    required
+                ></textarea>
+
+                <label for="pagamento">Método de pagamento</label>
+
+                <select id="pagamento" required>
+                    <option value="">Seleciona uma opção</option>
+                    <option value="MB WAY">MB WAY</option>
+                    <option value="Transferência bancária">
+                        Transferência bancária
+                    </option>
+                    <option value="À cobrança">
+                        Pagamento à cobrança
+                    </option>
+                </select>
+
+                <button
+                    type="submit"
+                    class="botao"
+                    id="finalizarBtn"
+                >
+                    📱 Confirmar encomenda
+                </button>
+
+                <div id="mensagem" class="mensagem"></div>
+
+            </form>
+
+        </div>
+
+        <div class="card">
+
+            <h3>🛒 Resumo da encomenda</h3>
+
+            <div id="produtos"></div>
+
+            <div class="total">
+                <span>Total</span>
+                <span id="total">0,00 €</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+
+    let carrinho = [];
+
+    const produtosContainer =
+        document.getElementById("produtos");
+
+    const totalElement =
+        document.getElementById("total");
+
+    const mensagem =
+        document.getElementById("mensagem");
+
+    const finalizarBtn =
+        document.getElementById("finalizarBtn");
+
+
+    function mostrarMensagem(texto, tipo) {
+
+        mensagem.textContent = texto;
+        mensagem.className = "mensagem " + tipo;
+        mensagem.style.display = "block";
+    }
+
+
+    function carregarCarrinho() {
+
+        try {
+
+            carrinho =
+                JSON.parse(
+                    localStorage.getItem("carrinho")
+                ) || [];
+
+        } catch (erro) {
+
+            carrinho = [];
+        }
+
+        if (!Array.isArray(carrinho)) {
+            carrinho = [];
+        }
+
+        if (carrinho.length === 0) {
+
+            produtosContainer.innerHTML = `
+                <div class="vazio">
+                    O teu carrinho está vazio.
+                </div>
+            `;
+
+            totalElement.textContent = "0,00 €";
+
+            finalizarBtn.disabled = true;
+
+            return;
+        }
+
+        let total = 0;
+
+        produtosContainer.innerHTML = "";
+
+        carrinho.forEach(produto => {
+
+            const quantidade =
+                Number(produto.quantidade) || 1;
+
+            const preco =
+                Number(produto.preco) || 0;
+
+            const subtotal =
+                preco * quantidade;
+
+            total += subtotal;
+
+            const imagem =
+                produto.imagem ||
+                "/imagens/sem-imagem.png";
+
+            const div =
+                document.createElement("div");
+
+            div.className = "produto";
+
+            div.innerHTML = `
+                <img
+                    src="${imagem}"
+                    alt="${escapeHtml(produto.nome || "Produto")}"
+                    onerror="this.style.display='none'"
+                >
+
+                <div class="produto-info">
+
+                    <strong>
+                        ${escapeHtml(produto.nome || "Produto")}
+                    </strong>
+
+                    <small>
+                        Quantidade: ${quantidade}
+                    </small>
+
+                </div>
+
+                <div class="produto-preco">
+                    ${subtotal.toFixed(2).replace(".", ",")} €
+                </div>
+            `;
+
+            produtosContainer.appendChild(div);
+        });
+
+        totalElement.textContent =
+            total.toFixed(2).replace(".", ",") + " €";
+    }
+
+
+    function escapeHtml(text) {
+
+        return String(text)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+
+    async function carregarUtilizador() {
+
+        try {
+
+            const resposta =
+                await fetch("/utilizador-atual");
+
+            const resultado =
+                await resposta.json();
+
+            if (!resultado.autenticado) {
+
+                alert(
+                    "Tens de iniciar sessão para finalizar a compra."
+                );
+
+                window.location.href =
+                    "/login.html";
+
+                return false;
+            }
+
+            const utilizador =
+                resultado.utilizador;
+
+            document.getElementById("nome").value =
+                utilizador.nome || "";
+
+            document.getElementById("telefone").value =
+                utilizador.telefone || "";
+
+            return true;
+
+        } catch (erro) {
+
+            mostrarMensagem(
+                "Não foi possível verificar a sessão.",
+                "erro"
+            );
+
+            return false;
+        }
+    }
+
+
+    document
+        .getElementById("checkoutForm")
+        .addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+                if (carrinho.length === 0) {
+
+                    mostrarMensagem(
+                        "O carrinho está vazio.",
+                        "erro"
+                    );
+
+                    return;
+                }
+
+                const nome =
+                    document
+                        .getElementById("nome")
+                        .value
+                        .trim();
+
+                const telefone =
+                    document
+                        .getElementById("telefone")
+                        .value
+                        .trim();
+
+                const morada =
+                    document
+                        .getElementById("morada")
+                        .value
+                        .trim();
+
+                const pagamento =
+                    document
+                        .getElementById("pagamento")
+                        .value;
+
+                if (
+                    !nome ||
+                    !telefone ||
+                    !morada ||
+                    !pagamento
+                ) {
+
+                    mostrarMensagem(
+                        "Preenche todos os campos.",
+                        "erro"
+                    );
+
+                    return;
+                }
+
+                finalizarBtn.disabled = true;
+
+                finalizarBtn.textContent =
+                    "⏳ A processar encomenda...";
+
+                mensagem.style.display = "none";
+
+
+                try {
+
+                    const resposta =
+                        await fetch(
+                            "/encomendas",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+
+                                    morada:
+                                        morada,
+
+                                    pagamento:
+                                        pagamento,
+
+                                    produtos:
+                                        carrinho.map(
+                                            produto => ({
+
+                                                id:
+                                                    Number(
+                                                        produto.id
+                                                    ),
+
+                                                quantidade:
+                                                    Number(
+                                                        produto.quantidade
+                                                    )
+
+                                            })
+                                        )
+
+                                })
+                            }
+                        );
+
+
+                    const resultado =
+                        await resposta.json();
+
+
+                    if (!resposta.ok) {
+
+                        throw new Error(
+                            resultado.erro ||
+                            "Não foi possível criar a encomenda."
+                        );
+                    }
+
+
+                    /*
+                     * ============================
+                     * MENSAGEM DO WHATSAPP
+                     * ============================
+                     */
+
+                    let mensagemWhatsApp =
+                        "🌊 *NOVA ENCOMENDA - OCEAN MAGIC*\n\n";
+
+
+                    mensagemWhatsApp +=
+                        "📦 *Encomenda:* #" +
+                        resultado.encomendaId +
+                        "\n\n";
+
+
+                    mensagemWhatsApp +=
+                        "👤 *Cliente:* " +
+                        nome +
+                        "\n";
+
+
+                    mensagemWhatsApp +=
+                        "📞 *Telefone:* " +
+                        telefone +
+                        "\n";
+
+
+                    mensagemWhatsApp +=
+                        "📍 *Morada:* " +
+                        morada +
+                        "\n";
+
+
+                    mensagemWhatsApp +=
+                        "💳 *FORMA DE PAGAMENTO:* " +
+                        pagamento +
+                        "\n\n";
+
+
+                    mensagemWhatsApp +=
+                        "🛒 *PRODUTOS*\n";
+
+
+                    mensagemWhatsApp +=
+                        "--------------------------\n";
+
+
+                    carrinho.forEach(produto => {
+
+                        const quantidade =
+                            Number(produto.quantidade) || 1;
+
+                        const preco =
+                            Number(produto.preco) || 0;
+
+                        const subtotal =
+                            preco * quantidade;
+
+
+                        mensagemWhatsApp +=
+                            "• " +
+                            produto.nome +
+                            "\n";
+
+
+                        mensagemWhatsApp +=
+                            "  Quantidade: " +
+                            quantidade +
+                            "\n";
+
+
+                        mensagemWhatsApp +=
+                            "  Preço unitário: " +
+                            preco
+                                .toFixed(2)
+                                .replace(".", ",") +
+                            " €\n";
+
+
+                        mensagemWhatsApp +=
+                            "  Subtotal: " +
+                            subtotal
+                                .toFixed(2)
+                                .replace(".", ",") +
+                            " €\n\n";
+
+                    });
+
+
+                    mensagemWhatsApp +=
+                        "--------------------------\n";
+
+
+                    mensagemWhatsApp +=
+                        "💰 *TOTAL: " +
+                        Number(resultado.total)
+                            .toFixed(2)
+                            .replace(".", ",") +
+                        " €\n\n";
+
+
+                    mensagemWhatsApp +=
+                        "🙏 Obrigado pela sua encomenda!\n";
+
+
+                    mensagemWhatsApp +=
+                        "🌊 *Ocean Magic*";
+
+
+                    /*
+                     * Limpar carrinho
+                     */
+
+                    localStorage.removeItem("carrinho");
+
+
+                    mostrarMensagem(
+                        "✅ Encomenda criada! A abrir o WhatsApp...",
+                        "sucesso"
+                    );
+
+
+                    /*
+                     * Abrir WhatsApp
+                     */
+
+                    const whatsapp =
+                        "https://wa.me/351968912026?text=" +
+                        encodeURIComponent(
+                            mensagemWhatsApp
+                        );
+
+
+                    setTimeout(() => {
+
+                        window.location.href =
+                            whatsapp;
+
+                    }, 800);
+
+
+                } catch (erro) {
+
+                    console.error(
+                        "Erro ao finalizar:",
+                        erro
+                    );
+
+
+                    mostrarMensagem(
+                        "❌ " + erro.message,
+                        "erro"
+                    );
+
+
+                    finalizarBtn.disabled = false;
+
+                    finalizarBtn.textContent =
+                        "📱 Confirmar encomenda";
+                }
+            }
+        );
+
+
+    async function iniciar() {
+
+        const autenticado =
+            await carregarUtilizador();
+
+        if (autenticado) {
+
+            carregarCarrinho();
+        }
+    }
+
+
+    iniciar();
+
+</script>
+
+</body>
+</html>

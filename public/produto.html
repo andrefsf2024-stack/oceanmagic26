@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+
+<html lang="pt-PT">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Produto - Ocean Magic</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fafafa;
+            color: #222;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .topo {
+            max-width: 1200px;
+            height: 75px;
+            margin: auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .logo img {
+            width: 170px;
+            height: 58px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .acoes {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .voltar,
+        .carrinho {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .carrinho {
+            color: #087ea4;
+        }
+
+        .produto {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 18px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .produto img {
+            width: 100%;
+            max-height: 550px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .informacao {
+            padding: 20px;
+        }
+
+        .categoria {
+            color: #087ea4;
+            font-size: 14px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin: 10px 0;
+        }
+
+        .preco {
+            font-size: 28px;
+            font-weight: bold;
+            color: #087ea4;
+            margin: 20px 0;
+        }
+
+        .descricao {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .stock {
+            margin: 20px 0;
+            color: #555;
+        }
+
+        .botao {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #087ea4;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .botao:hover {
+            background: #066783;
+        }
+
+        .mensagem {
+            margin-top: 15px;
+            text-align: center;
+            color: #087ea4;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+
+            .produto {
+                grid-template-columns: 1fr;
+                margin: 20px;
+            }
+
+            .topo {
+                padding: 0 15px;
+            }
+
+            .voltar {
+                display: none;
+            }
+
+            .logo img {
+                width: 150px;
+                height: 52px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="topo">
+
+        <a href="/" class="logo">
+            <img
+                src="/imagens/logo.png"
+                alt="Ocean Magic"
+            >
+        </a>
+
+        <div class="acoes">
+
+            <a
+                class="voltar"
+                href="/"
+            >
+                ← Voltar à loja
+            </a>
+
+            <a
+                class="carrinho"
+                href="/carrinho.html"
+            >
+                🛒 Carrinho
+                (<span id="contadorCarrinho">0</span>)
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main id="produto">
+
+    <p>A carregar produto...</p>
+
+</main>
+
+<script>
+
+    // ================================
+    // CONTADOR DO CARRINHO
+    // ================================
+
+    function atualizarContadorCarrinho() {
+
+        const carrinho =
+            JSON.parse(
+                localStorage.getItem("carrinho")
+            ) || [];
+
+        let quantidade = 0;
+
+        carrinho.forEach(produto => {
+            quantidade += produto.quantidade;
+        });
+
+        document.getElementById(
+            "contadorCarrinho"
+        ).textContent = quantidade;
+
+    }
+
+    // ================================
+    // CARREGAR PRODUTO
+    // ================================
+
+    async function carregarProduto() {
+
+        const parametros =
+            new URLSearchParams(
+                window.location.search
+            );
+
+        const id =
+            parametros.get("id");
+
+        if (!id) {
+
+            document.getElementById(
+                "produto"
+            ).innerHTML =
+                "<p>Produto não encontrado.</p>";
+
+            return;
+        }
+
+        try {
+
+            const resposta =
+                await fetch(
+                    `/produto/${id}`
+                );
+
+            const produto =
+                await resposta.json();
+
+            if (!resposta.ok) {
+
+                throw new Error(
+                    produto.erro
+                );
+
+            }
+
+            const imagem =
+                produto.imagem ||
+                "https://via.placeholder.com/600x600?text=Ocean+Magic";
+
+            document.getElementById(
+                "produto"
+            ).innerHTML = `
+
+                <div class="produto">
+
+                    <div>
+
+                        <img
+                            src="${imagem}"
+                            alt="${produto.nome}"
+                        >
+
+                    </div>
+
+                    <div class="informacao">
+
+                        <div class="categoria">
+                            ${produto.categoria || ""}
+                        </div>
+
+                        <h1>
+                            ${produto.nome}
+                        </h1>
+
+                        <div class="preco">
+                            ${Number(produto.preco).toFixed(2)} €
+                        </div>
+
+                        <p class="descricao">
+                            ${produto.descricao || "Sem descrição."}
+                        </p>
+
+                        <p class="stock">
+                            📦 ${produto.stock} unidades disponíveis
+                        </p>
+
+                        <button
+                            class="botao"
+                            onclick="adicionarCarrinho(${produto.id})"
+                        >
+                            🛒 Adicionar ao carrinho
+                        </button>
+
+                        <div
+                            id="mensagem"
+                            class="mensagem"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            // Guardar o produto temporariamente
+            window.produtoAtual = produto;
+
+        } catch (erro) {
+
+            console.error(erro);
+
+            document.getElementById(
+                "produto"
+            ).innerHTML = `
+
+                <p>
+                    ❌ Não foi possível carregar o produto.
+                </p>
+
+            `;
+
+        }
+
+    }
+
+    // ================================
+    // ADICIONAR AO CARRINHO
+    // ================================
+
+    function adicionarCarrinho(id) {
+
+        const produto =
+            window.produtoAtual;
+
+        if (!produto) {
+            return;
+        }
+
+        let carrinho =
+            JSON.parse(
+                localStorage.getItem("carrinho")
+            ) || [];
+
+        const produtoExistente =
+            carrinho.find(
+                item => item.id === id
+            );
+
+        if (produtoExistente) {
+
+            if (
+                produtoExistente.quantidade
+                < produto.stock
+            ) {
+
+                produtoExistente.quantidade++;
+
+            } else {
+
+                document.getElementById(
+                    "mensagem"
+                ).textContent =
+                    "⚠️ Já atingiste o stock disponível.";
+
+                return;
+
+            }
+
+        } else {
+
+            carrinho.push({
+
+                id: produto.id,
+
+                nome: produto.nome,
+
+                preco: Number(
+                    produto.preco
+                ),
+
+                imagem: produto.imagem,
+
+                stock: produto.stock,
+
+                quantidade: 1
+
+            });
+
+        }
+
+        localStorage.setItem(
+            "carrinho",
+            JSON.stringify(carrinho)
+        );
+
+        atualizarContadorCarrinho();
+
+        document.getElementById(
+            "mensagem"
+        ).textContent =
+            "✅ Produto adicionado ao carrinho!";
+
+    }
+
+    // ================================
+    // INICIAR
+    // ================================
+
+    atualizarContadorCarrinho();
+
+    carregarProduto();
+
+</script>
+
+</body>
+
+</html>
+

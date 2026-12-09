@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Ocean Magic - Adicionar Produto</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            width: min(100% - 32px, 620px);
+            margin: 20px auto;
+            padding-bottom: 24px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #17343c;
+            background: #f5fafb;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 170px;
+            height: 58px;
+            object-fit: contain;
+            display: block;
+        }
+
+        h2 {
+            margin: 18px 0;
+        }
+
+        form {
+            padding: 18px 22px;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 5px 22px rgba(0, 60, 75, 0.08);
+        }
+
+        form p {
+            margin: 12px 0 18px;
+        }
+
+        label,
+        strong {
+            font-weight: 700;
+        }
+
+        input:not([type="file"]),
+        textarea,
+        select {
+            width: 100%;
+            min-height: 44px;
+            margin-top: 6px;
+            padding: 10px 12px;
+            border: 1px solid #c8d9de;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            max-width: 100%;
+            font: inherit;
+        }
+
+        button {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px;
+            border: 0;
+            border-radius: 9px;
+            color: #fff;
+            background: #087ea4;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #preview {
+            max-width: 100%;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                width: calc(100% - 24px);
+                margin-top: 12px;
+            }
+
+            form {
+                padding: 14px;
+            }
+
+            .logo img {
+                width: 150px;
+                height: 52px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a href="/" class="logo">
+        <img
+            src="/imagens/logo.png"
+            alt="Ocean Magic"
+        >
+    </a>
+
+    <h2>Adicionar Produto</h2>
+
+    <form id="produtoForm">
+
+        <p>
+            <label>Nome:</label><br>
+
+            <input
+                type="text"
+                id="nome"
+                required
+            >
+        </p>
+
+        <p>
+            <label>Descrição:</label><br>
+
+            <textarea
+                id="descricao"
+            ></textarea>
+        </p>
+
+        <p>
+            <label>Preço (€):</label><br>
+
+            <input
+                type="number"
+                id="preco"
+                step="0.01"
+                min="0"
+                required
+            >
+        </p>
+
+        <p>
+            <label>Categoria:</label><br>
+
+            <select id="categoria">
+
+                <option value="Roupa">
+                    Roupa
+                </option>
+
+                <option value="Brincos">
+                    Brincos
+                </option>
+
+                <option value="Colares">
+                    Colares
+                </option>
+
+                <option value="Acessórios">
+                    Acessórios
+                </option>
+
+                <option value="Outros">
+                    Outros
+                </option>
+
+                <option value="Pulseiras">Pulseiras</option>
+                <option value="Phone straps">Phone straps</option>
+                <option value="Porta-chaves">Porta-chaves</option>
+                <option value="Outros itens">Outros itens</option>
+
+            </select>
+
+        </p>
+
+        <p>
+            <label>Stock:</label><br>
+
+            <input
+                type="number"
+                id="stock"
+                min="0"
+                required
+            >
+        </p>
+
+        <p>
+
+            <strong>📷 Foto do produto:</strong>
+
+            <br><br>
+
+            <input
+                type="file"
+                id="imagem"
+                accept="image/*"
+                required
+            >
+
+        </p>
+
+        <img
+            id="preview"
+            style="
+                display:none;
+                width:200px;
+                height:200px;
+                object-fit:cover;
+            "
+        >
+
+        <br><br>
+
+        <button
+            type="submit"
+        >
+            ➕ Adicionar Produto
+        </button>
+
+    </form>
+
+    <p id="mensagem"></p>
+
+
+    <script>
+
+        const form =
+            document.getElementById(
+                "produtoForm"
+            );
+
+        const imagem =
+            document.getElementById(
+                "imagem"
+            );
+
+        const preview =
+            document.getElementById(
+                "preview"
+            );
+
+        const mensagem =
+            document.getElementById(
+                "mensagem"
+            );
+
+
+        // Mostrar pré-visualização
+
+        imagem.addEventListener(
+            "change",
+            () => {
+
+                const ficheiro =
+                    imagem.files[0];
+
+                if (!ficheiro) {
+
+                    preview.style.display =
+                        "none";
+
+                    return;
+                }
+
+                preview.src =
+                    URL.createObjectURL(
+                        ficheiro
+                    );
+
+                preview.style.display =
+                    "block";
+
+            }
+        );
+
+
+        // Enviar produto
+
+        form.addEventListener(
+            "submit",
+            async (event) => {
+
+                event.preventDefault();
+
+                const dados =
+                    new FormData();
+
+
+                dados.append(
+                    "nome",
+                    document
+                        .getElementById("nome")
+                        .value
+                );
+
+
+                dados.append(
+                    "descricao",
+                    document
+                        .getElementById("descricao")
+                        .value
+                );
+
+
+                dados.append(
+                    "preco",
+                    document
+                        .getElementById("preco")
+                        .value
+                );
+
+
+                dados.append(
+                    "categoria",
+                    document
+                        .getElementById("categoria")
+                        .value
+                );
+
+
+                dados.append(
+                    "stock",
+                    document
+                        .getElementById("stock")
+                        .value
+                );
+
+
+                dados.append(
+                    "imagem",
+                    imagem.files[0]
+                );
+
+
+                mensagem.textContent =
+                    "⏳ A adicionar produto...";
+
+
+                try {
+
+                    const resposta =
+                        await fetch(
+                            "/admin/produtos",
+                            {
+                                method: "POST",
+                                body: dados
+                            }
+                        );
+
+
+                    const resultado =
+                        await resposta.json();
+
+
+                    if (resposta.ok) {
+
+                        mensagem.textContent =
+                            "✅ Produto adicionado com sucesso!";
+
+                        form.reset();
+
+                        preview.src = "";
+
+                        preview.style.display =
+                            "none";
+
+                    } else {
+
+                        mensagem.textContent =
+                            "❌ " +
+                            resultado.erro;
+
+                    }
+
+                } catch (erro) {
+
+                    console.error(erro);
+
+                    mensagem.textContent =
+                        "❌ Erro ao ligar ao servidor.";
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
+

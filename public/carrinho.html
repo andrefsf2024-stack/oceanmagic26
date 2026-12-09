@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Carrinho - Ocean Magic</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8fbfc;
+            color: #222;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .topo {
+            max-width: 1100px;
+            height: 70px;
+            margin: auto;
+            padding: 0 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .logo img {
+            width: 170px;
+            height: 58px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .voltar {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        .carrinho {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .instrucao-selecao {
+            margin: 0 0 10px;
+            color: #536970;
+            line-height: 1.5;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            padding: 15px 0;
+
+            border-bottom: 1px solid #eee;
+        }
+
+        .selecionar-produto {
+            width: 24px;
+            height: 24px;
+            accent-color: #087ea4;
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+
+        .item img {
+            width: 90px;
+            height: 90px;
+
+            object-fit: cover;
+
+            border-radius: 10px;
+        }
+
+        .info {
+            flex: 1;
+        }
+
+        .info h3 {
+            margin: 0 0 5px;
+        }
+
+        .preco {
+            color: #087ea4;
+            font-weight: bold;
+        }
+
+        .quantidade {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantidade button {
+            width: 40px;
+            height: 40px;
+
+            border: none;
+            border-radius: 6px;
+
+            background: #087ea4;
+            color: white;
+
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .quantidade span {
+            min-width: 25px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .remover {
+            border: none;
+            background: #e74c3c;
+            color: white;
+
+            padding: 8px 12px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+
+            margin-top: 25px;
+
+            font-size: 24px;
+            font-weight: bold;
+
+            color: #087ea4;
+        }
+
+        .finalizar {
+            width: 100%;
+
+            margin-top: 25px;
+
+            padding: 15px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: #087ea4;
+            color: white;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .finalizar:hover {
+            background: #066783;
+        }
+
+        .finalizar:disabled {
+            background: #8da7af;
+            cursor: not-allowed;
+        }
+
+        .vazio {
+            text-align: center;
+            padding: 40px;
+        }
+
+        @media (max-width: 700px) {
+
+            .item {
+                flex-wrap: wrap;
+            }
+
+            .quantidade {
+                width: 100%;
+            }
+
+            .logo img {
+                width: 150px;
+                height: 52px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<header>
+
+    <div class="topo">
+
+        <a href="/" class="logo">
+            <img
+                src="/imagens/logo.png"
+                alt="Ocean Magic"
+            >
+        </a>
+
+        <a
+            href="/"
+            class="voltar"
+        >
+            ← Continuar a comprar
+        </a>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <h1>
+        🛒 O teu carrinho
+    </h1>
+
+
+    <div class="carrinho">
+
+        <p class="instrucao-selecao">Podes juntar vários produtos ao carrinho. Marca os que queres encomendar e envia apenas esses pelo WhatsApp.</p>
+
+        <div id="listaCarrinho"></div>
+
+
+        <div
+            id="zonaTotal"
+            style="display:none;"
+        >
+
+            <div class="total">
+
+                <span>
+                    Total
+                </span>
+
+                <span id="total">
+                    0,00 €
+                </span>
+
+            </div>
+
+
+            <button
+                class="finalizar"
+                onclick="finalizarCompra()"
+            >
+                Encomendar produtos selecionados pelo WhatsApp
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script>
+
+    let carrinho = [];
+
+
+    // ================================
+    // CARREGAR CARRINHO
+    // ================================
+
+    function carregarCarrinho() {
+
+        try {
+            const guardado = JSON.parse(localStorage.getItem("carrinho"));
+            carrinho = Array.isArray(guardado) ? guardado : [];
+        } catch (erro) {
+            carrinho = [];
+        }
+
+        carrinho = carrinho.filter(produto => produto && Number.isInteger(Number(produto.id)) && Number(produto.quantidade) > 0);
+
+
+        mostrarCarrinho();
+
+    }
+
+
+    // ================================
+    // MOSTRAR CARRINHO
+    // ================================
+
+    function mostrarCarrinho() {
+
+        const lista =
+            document.getElementById(
+                "listaCarrinho"
+            );
+
+        const zonaTotal =
+            document.getElementById(
+                "zonaTotal"
+            );
+
+
+        lista.innerHTML = "";
+
+
+        if (carrinho.length === 0) {
+
+            lista.innerHTML = `
+
+                <div class="vazio">
+
+                    <h2>
+                        O carrinho está vazio 🛒
+                    </h2>
+
+                    <p>
+                        Ainda não adicionaste nenhum produto.
+                    </p>
+
+                    <a href="/">
+                        Voltar à loja
+                    </a>
+
+                </div>
+
+            `;
+
+            zonaTotal.style.display = "none";
+
+            return;
+
+        }
+
+
+        zonaTotal.style.display = "block";
+
+
+        let total = 0;
+        let totalSelecionados = 0;
+
+
+        carrinho.forEach(
+            (produto, index) => {
+
+                const preco = Number(produto.preco) || 0;
+                const quantidade = Number(produto.quantidade) || 0;
+                const subtotal = preco * quantidade;
+                const selecionado = produto.selecionado !== false;
+                if (selecionado) {
+                    total += subtotal;
+                    totalSelecionados++;
+                }
+
+
+                const imagem =
+                    produto.imagem ||
+                    "https://via.placeholder.com/90x90?text=Produto";
+
+
+                lista.innerHTML += `
+
+                    <div class="item">
+
+                        <input
+                            class="selecionar-produto"
+                            type="checkbox"
+                            aria-label="Selecionar ${escaparHTML(produto.nome)}"
+                            ${selecionado ? "checked" : ""}
+                            onchange="alternarSelecao(${index}, this.checked)"
+                        >
+
+                        <img
+                            src="${escaparHTML(imagem)}"
+                            alt="${escaparHTML(produto.nome)}"
+                        >
+
+
+                        <div class="info">
+
+                            <h3>
+                                ${escaparHTML(produto.nome)}
+                            </h3>
+
+                            <div class="preco">
+
+                                ${preco.toFixed(2)} €
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="quantidade">
+
+                            <button
+                                onclick="alterarQuantidade(${index}, -1)"
+                            >
+                                −
+                            </button>
+
+
+                            <span>
+                                ${quantidade}
+                            </span>
+
+
+                            <button
+                                onclick="alterarQuantidade(${index}, 1)"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+
+                        <strong>
+
+                            ${subtotal.toFixed(2)} €
+
+                        </strong>
+
+
+                        <button
+                            class="remover"
+                            onclick="removerProduto(${index})"
+                        >
+                            🗑️
+                        </button>
+
+                    </div>
+
+                `;
+
+            }
+        );
+
+
+        document.getElementById(
+            "total"
+        ).textContent =
+            total.toFixed(2) + " €";
+
+        const botaoFinalizar = document.querySelector(".finalizar");
+        botaoFinalizar.disabled = totalSelecionados === 0;
+        botaoFinalizar.textContent = totalSelecionados === 0
+            ? "Seleciona pelo menos um produto"
+            : `📲 Encomendar produtos selecionados (${totalSelecionados})`;
+
+    }
+
+
+    // ================================
+    // ALTERAR QUANTIDADE
+    // ================================
+
+    function alterarQuantidade(
+        index,
+        quantidade
+    ) {
+
+        const produto =
+            carrinho[index];
+
+
+        const novaQuantidade =
+            produto.quantidade +
+            quantidade;
+
+
+        if (novaQuantidade <= 0) {
+
+            removerProduto(index);
+
+            return;
+
+        }
+
+
+        if (
+            produto.stock &&
+            novaQuantidade >
+            produto.stock
+        ) {
+
+            alert(
+                "❌ Não há mais stock deste produto."
+            );
+
+            return;
+
+        }
+
+
+        produto.quantidade =
+            novaQuantidade;
+
+
+        guardarCarrinho();
+
+    }
+
+
+    // ================================
+    // REMOVER PRODUTO
+    // ================================
+
+    function removerProduto(index) {
+
+        carrinho.splice(
+            index,
+            1
+        );
+
+
+        guardarCarrinho();
+
+    }
+
+    function alternarSelecao(index, selecionado) {
+        if (!carrinho[index]) return;
+        carrinho[index].selecionado = selecionado;
+        guardarCarrinho();
+    }
+
+    function escaparHTML(valor) {
+        return String(valor).replace(/[&<>"']/g, caracter => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+        })[caracter]);
+    }
+
+
+    // ================================
+    // GUARDAR CARRINHO
+    // ================================
+
+    function guardarCarrinho() {
+
+        localStorage.setItem(
+            "carrinho",
+            JSON.stringify(carrinho)
+        );
+
+
+        mostrarCarrinho();
+
+    }
+
+
+    // ================================
+    // FINALIZAR COMPRA
+    // ================================
+
+    function finalizarCompra() {
+        const selecionados = carrinho.filter(produto => produto.selecionado !== false);
+        if (!selecionados.length) return;
+
+        const linhas = selecionados.map(produto => {
+            const quantidade = Number(produto.quantidade);
+            const preco = Number(produto.preco) || 0;
+            return `• ${produto.nome} — ${quantidade} x ${preco.toFixed(2)} € = ${(preco * quantidade).toFixed(2)} €`;
+        });
+        const total = selecionados.reduce((soma, produto) => soma + (Number(produto.preco) || 0) * Number(produto.quantidade), 0);
+        const mensagem = [
+            "Olá! Gostaria de fazer esta encomenda da Ocean Magic:",
+            "",
+            ...linhas,
+            "",
+            `Total dos produtos: ${total.toFixed(2)} €`,
+            "",
+            "Podem confirmar a disponibilidade, os portes e as opções de pagamento? Obrigado!"
+        ].join("\n");
+        const url = `https://wa.me/351968912026?text=${encodeURIComponent(mensagem)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+
+    // ================================
+    // INICIAR
+    // ================================
+
+    carregarCarrinho();
+
+</script>
+
+
+</body>
+
+</html>
+
