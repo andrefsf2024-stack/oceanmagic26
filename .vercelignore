@@ -1,0 +1,6 @@
+.vscode
+.env
+.env.*
+!.env.example
+oceanmagic.db
+oceanmagic.db-*
