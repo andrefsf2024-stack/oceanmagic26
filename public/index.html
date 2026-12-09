@@ -826,6 +826,10 @@
         opacity: 1;
     }
 
+    .categoria-foto.a-trocar {
+        opacity: 0;
+    }
+
     .categoria.com-foto::after {
         content: "";
         position: absolute;
@@ -2537,6 +2541,7 @@
     </button>
 
     <button class="categoria categoria-segunda-mao" data-categoria="Roupa em segunda mão" aria-pressed="false" onclick="filtrarCategoria('Roupa em segunda mão')">
+        <img class="categoria-foto" alt="" aria-hidden="true">
         <span class="categoria-icon">♧</span>
         <strong>Roupa em segunda mão</strong>
     </button>
@@ -2628,6 +2633,7 @@
 
     let todosProdutos = [];
     let categoriaAtiva = "Todas";
+    let temporizadoresFotosCategoria = [];
 
 
     // =================================
@@ -2850,14 +2856,39 @@
     }
 
     function popularImagensCategoria() {
+        temporizadoresFotosCategoria.forEach(clearInterval);
+        temporizadoresFotosCategoria = [];
+
         document.querySelectorAll(".categoria[data-categoria]").forEach(botao => {
-            const produto = todosProdutos.find(item =>
-                item.categoria === botao.dataset.categoria && item.imagem
-            );
             const imagem = botao.querySelector(".categoria-foto");
-            if (!produto || !imagem) return;
-            imagem.src = produto.imagem;
+            if (!imagem) return;
+
+            const fotos = [...new Set(todosProdutos
+                .filter(item => item.categoria === botao.dataset.categoria && item.imagem && Number(item.stock) > 0)
+                .map(item => item.imagem))];
+
+            if (fotos.length === 0) {
+                imagem.removeAttribute("src");
+                botao.classList.remove("com-foto");
+                return;
+            }
+
+            imagem.src = fotos[0];
             botao.classList.add("com-foto");
+
+            if (fotos.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            let indiceFoto = 0;
+            const temporizador = window.setInterval(() => {
+                if (document.hidden || botao.matches(":hover, :focus-within")) return;
+                imagem.classList.add("a-trocar");
+                window.setTimeout(() => {
+                    indiceFoto = (indiceFoto + 1) % fotos.length;
+                    imagem.src = fotos[indiceFoto];
+                    imagem.classList.remove("a-trocar");
+                }, 280);
+            }, 4200);
+            temporizadoresFotosCategoria.push(temporizador);
         });
     }
 
