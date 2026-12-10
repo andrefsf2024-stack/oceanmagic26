@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Produto de teste Ocean Magic</title>
+  <desc id="desc">Ilustração de uma camisola verde sobre fundo creme, marcada como teste.</desc>
+  <rect width="800" height="800" rx="48" fill="#eee9dc"/>
+  <circle cx="400" cy="365" r="265" fill="#d9e2d2"/>
+  <path d="M278 203 343 174c13 28 33 43 57 43s44-15 57-43l65 29 99 96-76 82-48-43v240H303V338l-48 43-76-82z" fill="#527563" stroke="#365b4a" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M343 174c8 40 28 62 57 62s49-22 57-62" fill="none" stroke="#365b4a" stroke-width="12"/>
+  <rect x="282" y="596" width="236" height="84" rx="42" fill="#fffaf0"/>
+  <text x="400" y="650" text-anchor="middle" fill="#8e6849" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="5">PRODUTO TESTE</text>
+</svg>
